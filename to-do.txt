@@ -1,0 +1,38 @@
+TODO: Add Logos to Sources Page
+=================================
+
+The Sources page (src/pages/Sources.tsx) currently uses text links.
+If you want to display logos for each source, place logo images inside:
+
+  public/logos/
+
+Then add an <img> element for each source. Recommended logos to add:
+
+  ┌─────────────────────┬──────────────────────────────┬──────────────────────────────┐
+  │ Source              │ Suggested filename           │ Where to get it              │
+  ├─────────────────────┼──────────────────────────────┼──────────────────────────────┤
+  │ React               │ react.svg                    │ https://react.dev            │
+  │ Vite                │ vite.svg                     │ Already in public/           │
+  │ TypeScript          │ typescript.svg               │ https://typescriptlang.org   │
+  │ Tailwind CSS        │ tailwindcss.svg              │ https://tailwindcss.com      │
+  │ Node.js             │ nodejs.svg                   │ https://nodejs.org           │
+  │ npm                 │ npm.svg                      │ https://npmjs.com            │
+  │ React Router        │ reactrouter.svg              │ https://reactrouter.com      │
+  │ Framer Motion       │ framermotion.svg             │ https://framermotion.framer.website │
+  │ Recharts            │ recharts.svg                 │ https://recharts.org         │
+  │ Lucide React        │ lucide.svg                   │ https://lucide.dev           │
+  │ Open-Meteo          │ openmeteo.svg                │ https://open-meteo.com       │
+  │ OpenStreetMap       │ openstreetmap.svg            │ https://osm.org              │
+  │ opencode            │ opencode.svg                 │ https://opencode.ai          │
+  │ ChatGPT             │ chatgpt.svg                  │ https://chatgpt.com          │
+  │ GitHub              │ github.svg                   │ https://github.com/logos     │
+  │ Vercel              │ vercel.svg                   │ https://vercel.com           │
+  └─────────────────────┴──────────────────────────────┴──────────────────────────────┘
+
+After placing the SVGs in public/logos/, edit src/pages/Sources.tsx to add
+an <img> tag inside each source item, e.g.:
+
+  <img src="/logos/react.svg" alt="React" className="h-5 w-5" />
+
+Place the <img> before the text in the flex row (inside the first <div>
+within the <a> tag).
