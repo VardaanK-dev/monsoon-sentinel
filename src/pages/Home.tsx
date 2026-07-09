@@ -60,9 +60,8 @@ export default function Home() {
   const selectLocation = (location: LocationResult) => {
     setShowResults(false)
     setQuery('')
-    navigate('/dashboard', {
-      state: { lat: location.lat, lon: location.lon, name: location.displayName.split(',')[0] },
-    })
+    const name = encodeURIComponent(location.displayName.split(',')[0])
+    navigate(`/dashboard?lat=${location.lat}&lon=${location.lon}&name=${name}`)
   }
 
   const handleGps = async () => {
@@ -70,9 +69,8 @@ export default function Home() {
     setError('')
     try {
       const pos = await getCurrentPosition()
-      navigate('/dashboard', {
-        state: { lat: pos.coords.latitude, lon: pos.coords.longitude, name: 'Current Location' },
-      })
+      const name = encodeURIComponent('Current Location')
+      navigate(`/dashboard?lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&name=${name}`)
     } catch {
       setError('Could not get location. Please allow GPS access or search manually.')
     } finally {

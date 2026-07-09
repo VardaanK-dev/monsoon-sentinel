@@ -4,12 +4,13 @@ export interface WeatherData {
   windSpeed: number
   rainfall: number
   weatherCode: number
+  hourlyRainfall?: { hour: string; mm: number }[]
 }
 
 const OPEN_METEO_URL = 'https://api.open-meteo.com/v1/forecast'
 
 export async function fetchWeatherData(lat: number, lon: number): Promise<WeatherData> {
-  const url = `${OPEN_METEO_URL}?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,rain,weather_code&daily=precipitation_sum&wind_speed_unit=kmh&forecast_days=1`
+  const url = `${OPEN_METEO_URL}?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,rain,weather_code,wind_speed_10m&daily=precipitation_sum&hourly=precipitation&wind_speed_unit=kmh&forecast_days=1`
 
   const response = await fetch(url)
   if (!response.ok) {
@@ -18,12 +19,25 @@ export async function fetchWeatherData(lat: number, lon: number): Promise<Weathe
 
   const data = await response.json()
 
+  const dailyRain = data.daily?.precipitation_sum?.[0]
+  const hourlyRain = data.hourly?.precipitation
+  const hourlyTotal = hourlyRain?.length ? hourlyRain.reduce((a: number, b: number) => a + b, 0) : 0
+  const currentRain = data.current?.rain ?? 0
+
+  const hourlyRainfall = data.hourly?.time?.length
+    ? data.hourly.time.map((t: string, i: number) => ({
+        hour: new Date(t).getHours().toString().padStart(2, '0'),
+        mm: data.hourly.precipitation[i] ?? 0,
+      })).filter((_: any, i: number) => i % 3 === 0)
+    : undefined
+
   return {
     temperature: data.current.temperature_2m,
     humidity: data.current.relative_humidity_2m,
-    windSpeed: data.current.wind_speed_10m ?? data.current.wind_speed_80m ?? 0,
-    rainfall: data.daily.precipitation_sum[0] ?? data.current.rain ?? 0,
+    windSpeed: data.current.wind_speed_10m ?? 0,
+    rainfall: dailyRain ?? hourlyTotal ?? currentRain,
     weatherCode: data.current.weather_code,
+    hourlyRainfall,
   }
 }
 
